@@ -168,6 +168,16 @@ export async function POST(req: NextRequest) {
 </html>
     `.trim();
 
+    const emailText = `
+New Consultation Request - Bergeron Tax Services
+
+Full Name: ${cleanName}
+Email Address: ${cleanEmail}
+Phone Number: ${cleanPhone}
+Message: ${message.trim()}
+Submitted At: ${timestamp}
+    `.trim();
+
     // Send email via Resend REST API
     const resendRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -181,6 +191,7 @@ export async function POST(req: NextRequest) {
         reply_to: cleanEmail,
         subject: `New Consultation Request: ${cleanName}`,
         html: emailHtml,
+        text: emailText,
       }),
     });
 
