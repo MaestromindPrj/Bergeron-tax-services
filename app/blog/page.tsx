@@ -58,7 +58,7 @@ export default function BlogListingPage() {
                 Navigate Your Taxes.
               </h1>
               <p className="text-slate-300 text-sm sm:text-base md:text-[17px] leading-relaxed max-w-xl">
-                Practical tax insights, helpful guidance and educational resources for individuals, families, and small-business owners.
+                Practical tax insights, helpful guidance and educational resources for individuals, families, and business owners.
               </p>
             </div>
           </div>
@@ -149,9 +149,9 @@ export default function BlogListingPage() {
               href="/#contact-form"
               variant="gold"
               size="lg"
-              className="text-navy font-bold flex-shrink-0"
+              className="text-navy hover:!text-gold font-bold flex-shrink-0"
             >
-              Request a Consultation
+              Schedule Consultation
             </Button>
           </div>
         </div>

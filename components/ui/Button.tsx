@@ -5,7 +5,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "gold" | "navy" | "outline" | "ghost" | "dark";
+  variant?: "gold" | "orange" | "navy" | "outline" | "ghost" | "dark";
   size?: "sm" | "md" | "lg";
   href?: string;
   isExternal?: boolean;
@@ -33,7 +33,8 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    gold: "bg-gold hover:bg-gold-hover text-navy shadow-sm hover:shadow-md focus:ring-gold active:scale-[0.99]",
+    gold: "bg-gold border-2 border-gold hover:bg-transparent text-navy hover:text-gold shadow-sm hover:shadow-none focus:ring-gold active:scale-[0.99] font-bold",
+    orange: "bg-orange border-2 border-orange hover:bg-transparent text-navy hover:text-orange shadow-sm hover:shadow-none focus:ring-orange active:scale-[0.99] font-bold",
     navy: "bg-navy hover:bg-navy-light text-white border border-white/10 hover:border-white/20 focus:ring-navy active:scale-[0.99]",
     dark: "bg-darkSlate hover:bg-darkSlate-card text-white border border-darkSlate-border hover:border-gold/40 focus:ring-darkSlate active:scale-[0.99]",
     outline:

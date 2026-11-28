@@ -29,6 +29,7 @@ export async function POST(req: NextRequest) {
 
     const apiKey = process.env.RESEND_API_KEY;
     const recipientEmail = process.env.CONTACT_NOTIFICATION_EMAIL;
+    const fromEmail = process.env.CONTACT_FROM_EMAIL || "Bergeron Tax Services <onboarding@resend.dev>";
 
     if (!apiKey || !recipientEmail) {
       return NextResponse.json(
@@ -57,8 +58,8 @@ export async function POST(req: NextRequest) {
   <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;">
     
     <!-- Header Banner -->
-    <div style="background-color: #071D49; padding: 32px 28px; text-align: center; border-bottom: 4px solid #D9A323;">
-      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: #D9A323; text-transform: uppercase; display: block; margin-bottom: 6px;">
+    <div style="background-color: #071D49; padding: 32px 28px; text-align: center; border-bottom: 4px solid #E48900;">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: #E48900; text-transform: uppercase; display: block; margin-bottom: 6px;">
         BERGERON TAX SERVICES
       </span>
       <h1 style="color: #ffffff; font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.02em;">
@@ -117,7 +118,7 @@ export async function POST(req: NextRequest) {
       <!-- Quick Action Buttons -->
       <div style="text-align: center; margin-bottom: 12px;">
         <a href="mailto:${cleanEmail}?subject=Re:%20Initial%20Consultation%20-%20Bergeron%20Tax%20Services" 
-           style="display: inline-block; background-color: #D9A323; color: #071D49; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 9999px; text-decoration: none; margin-right: 12px;">
+           style="display: inline-block; background-color: #E48900; color: #ffffff; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 9999px; text-decoration: none; margin-right: 12px;">
           Reply to ${cleanName.split(" ")[0]}
         </a>
         <a href="tel:${cleanPhone.replace(/\s+/g, '')}" 
@@ -144,7 +145,7 @@ export async function POST(req: NextRequest) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Bergeron Tax Services <onboarding@resend.dev>",
+        from: fromEmail,
         to: [recipientEmail],
         reply_to: cleanEmail,
         subject: `New Consultation Request: ${cleanName}`,

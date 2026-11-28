@@ -41,10 +41,10 @@ export const Consultation: React.FC = () => {
               onClick={scrollToContactForm}
               variant="gold"
               size="lg"
-              className="text-navy font-bold shadow-lg hover:shadow-gold-glow flex items-center gap-2"
+              className="text-navy hover:!text-gold font-bold shadow-lg hover:shadow-none flex items-center gap-2"
             >
-              <Calendar className="w-4 h-4 text-navy" />
-              Request a Consultation
+              <Calendar className="w-4 h-4 text-current" />
+              Schedule Consultation
             </Button>
           </div>
         </div>
@@ -93,7 +93,7 @@ export const Consultation: React.FC = () => {
                   setShowModal(false);
                   setIsCalendlyOpen(true);
                 }}
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center px-6 py-3 rounded-full bg-gold hover:bg-gold-hover text-navy font-bold text-sm shadow-sm transition-colors gap-2 cursor-pointer"
+                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center px-6 py-3 rounded-full bg-gold border-2 border-gold hover:bg-transparent text-navy hover:text-gold font-bold text-sm shadow-sm hover:shadow-none transition-all gap-2 cursor-pointer"
               >
                 Open Scheduling Calendar
                 <Calendar className="w-4 h-4" />

@@ -25,7 +25,7 @@ export const Services: React.FC = () => {
           </div>
           <div className="max-w-md">
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              Helping individuals, families, self-employed professionals and small-business owners navigate their tax responsibilities with confidence.
+              Helping individuals, families, self-employed professionals and business owners navigate their tax responsibilities with confidence.
             </p>
           </div>
         </div>

@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   shortName: "BTS",
   tagline: "Tax Problems Don't Have to Be Faced Alone.",
   subTagline: "Clear Answers. Knowledgeable Representation. A Path Forward.",
-  email: "brucebergeron29@gmail.com",
+  email: "bruce@bergerontaxservices.com",
   phone: "(555) 234-5678", // placeholder phone
   linkedin: "https://www.linkedin.com/in/bruce-bergeron-206a48412?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   owner: "Bruce Bergeron",
@@ -40,7 +40,7 @@ export const SITE_CONFIG = {
   },
   meta: {
     title: "Bergeron Tax Services | Tax Resolution & Preparation Specialists",
-    description: "Professional tax preparation, tax resolution, IRS representation, and proactive tax planning with personalized attention. Serving individuals, families, and small business owners.",
+    description: "Professional tax preparation, tax resolution, IRS representation, and proactive tax planning with personalized attention. Serving individuals, families, and business owners.",
     url: "https://bergerontaxservices.com",
   },
 };

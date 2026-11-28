@@ -27,7 +27,7 @@ export const Blog: React.FC = () => {
             Navigate Your Taxes.
           </h2>
           <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-            Explore practical tax insights, helpful guidance and educational resources for individuals and small-business owners.
+            Explore practical tax insights, helpful guidance and educational resources for individuals and business owners.
           </p>
         </div>
 
@@ -47,10 +47,10 @@ export const Blog: React.FC = () => {
         <div className="flex justify-center">
           <Link
             href="/blog"
-            className="inline-flex items-center px-7 py-3.5 rounded-full bg-gold hover:bg-gold-hover text-navy text-sm font-bold shadow-md hover:shadow-gold-glow transition-all group"
+            className="inline-flex items-center px-7 py-3.5 rounded-full bg-gold border-2 border-gold hover:bg-transparent text-navy hover:text-gold text-sm font-bold shadow-md hover:shadow-none transition-all group"
           >
             Explore All Articles
-            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1 text-navy" />
+            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1 text-current" />
           </Link>
         </div>
       </div>

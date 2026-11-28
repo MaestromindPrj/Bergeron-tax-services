@@ -35,7 +35,7 @@ export const Hero: React.FC = () => {
             </p>
 
             <p className="text-slate-300 text-sm md:text-base leading-relaxed max-w-xl mb-8">
-              Are you self-employed or a small-business owner dealing with unfiled tax returns, IRS notices, or unpaid tax liabilities?
+              Are you self-employed or a business owner dealing with unfiled tax returns, IRS notices, or unpaid tax liabilities?
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-5">
@@ -44,9 +44,9 @@ export const Hero: React.FC = () => {
                 onClick={scrollToContactForm}
                 variant="gold"
                 size="lg"
-                className="w-full sm:w-auto !bg-gold hover:!bg-gold-hover text-navy font-bold rounded-full shadow-md hover:shadow-gold-glow transition-all px-7 text-center justify-center"
+                className="w-full sm:w-auto !bg-gold border-2 border-gold hover:!bg-transparent text-navy hover:!text-gold font-bold rounded-full shadow-md hover:shadow-none transition-all px-7 text-center justify-center"
               >
-                Request a Consultation
+                Schedule Consultation
               </Button>
               <Button
                 href="#services"

@@ -203,9 +203,9 @@ export const Navbar: React.FC = () => {
                 onClick={(e) => handleScrollTo(e, "/#contact")}
                 variant="gold"
                 size="sm"
-                className="!bg-gold hover:!bg-gold-hover text-navy font-bold text-xs px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all"
+                className="!bg-gold border-2 border-gold hover:!bg-transparent text-navy hover:!text-gold font-bold text-xs px-5 py-2 rounded-full shadow-sm hover:shadow-none transition-all"
               >
-                Request a Consultation
+                Schedule Consultation
               </Button>
             </div>
 
@@ -216,9 +216,9 @@ export const Navbar: React.FC = () => {
                 onClick={(e) => handleScrollTo(e, "/#contact")}
                 variant="gold"
                 size="sm"
-                className="hidden sm:inline-flex text-xs px-3.5 py-1.5 rounded-full font-bold text-navy !bg-gold hover:!bg-gold-hover"
+                className="hidden sm:inline-flex text-xs px-3.5 py-1.5 rounded-full font-bold text-navy hover:!text-gold !bg-gold border-2 border-gold hover:!bg-transparent hover:shadow-none transition-all"
               >
-                Consult
+                Schedule
               </Button>
               <button
                 type="button"
@@ -271,11 +271,11 @@ export const Navbar: React.FC = () => {
                 href="/#contact-form"
                 variant="gold"
                 size="md"
-                className="w-full justify-center !bg-gold hover:!bg-gold-hover text-navy font-bold py-3 rounded-full shadow-md flex items-center gap-2"
+                className="w-full justify-center !bg-gold border-2 border-gold hover:!bg-transparent text-navy hover:!text-gold font-bold py-3 rounded-full shadow-md hover:shadow-none transition-all flex items-center gap-2"
                 onClick={(e) => handleScrollTo(e, "/#contact-form")}
               >
-                <Calendar className="w-4 h-4 text-navy" />
-                Request a Consultation
+                <Calendar className="w-4 h-4 text-current" />
+                Schedule Consultation
               </Button>
 
               <div className="flex items-center justify-center gap-2 text-xs text-secondaryText pt-1">

@@ -28,16 +28,16 @@ export const About: React.FC = () => {
           {/* Biography Text Column */}
           <div className="lg:col-span-7 space-y-5 text-secondaryText text-sm sm:text-base leading-relaxed">
             <p>
-              I am an experienced tax professional since 2012 with experience in tax preparation, tax resolution, audit representation, and IRS and state tax notice review. My background has provided me with a comprehensive understanding of the tax industry and the challenges individuals and small business owners face when managing their tax obligations.
+              I am an experienced tax professional since 2012 with experience in tax preparation, tax resolution, audit representation, and IRS and state tax notice review. My background has provided me with a comprehensive understanding of the tax industry and the challenges individuals and business owners face when managing their tax obligations.
             </p>
             <p>
-              My goal is to use this experience as I build and operate a successful tax services business focused on helping individuals, families, and self-employed professionals navigate their tax responsibilities with confidence.
+              My goal is to use this experience as I build and operate a successful tax services business focused on helping individuals, families, self-employed professionals, and businesses navigate their tax responsibilities with confidence.
             </p>
             <p>
-              Throughout my career, I have worked with the IRS and state taxing authorities to resolve complex tax matters, negotiate payment arrangements, pursue penalty abatements, and explore available tax relief programs. I have also assisted taxpayers with audit defense, reviewed tax notices, and prepared individual and small business tax returns.
+              Throughout my career, I have worked with the IRS and state taxing authorities to resolve complex tax matters, negotiate payment arrangements, pursue penalty abatements, and explore available tax relief programs. I have also assisted taxpayers with audit defense, reviewed tax notices, and prepared individual and business tax returns.
             </p>
             <p>
-              As I grow my tax services business, I am committed to providing personalized service, preparing accurate tax returns, identifying applicable deductions and credits, and helping clients understand their tax situations. I believe that effective tax services go beyond preparing a return. They involve building relationships, educating clients, addressing concerns, and identifying opportunities to minimize tax liabilities through proactive tax planning.
+              I am committed to providing personalized service, preparing accurate tax returns, identifying applicable deductions and credits, and helping clients understand their tax situations. I believe that effective tax services go beyond preparing a return. They involve building relationships, educating clients, addressing concerns, and identifying opportunities to minimize tax liabilities through proactive tax planning.
             </p>
             <p>
               My professional experience has strengthened my ability to analyze tax issues, communicate complex information in understandable terms, manage cases efficiently, and advocate for taxpayers. These skills provide a strong foundation for delivering dependable tax preparation services and developing lasting client relationships.

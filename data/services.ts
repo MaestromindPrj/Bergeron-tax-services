@@ -38,7 +38,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: "tax-preparation",
     title: "Tax Preparation & Planning",
     description:
-      "Accurate individual and small-business tax return preparation, applicable deductions, credits and proactive tax planning.",
+      "Accurate individual and business tax return preparation, applicable deductions, credits and proactive tax planning.",
     iconName: "Calculator",
   },
 ];

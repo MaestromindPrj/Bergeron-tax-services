@@ -164,12 +164,12 @@ export const Contact: React.FC = () => {
         {/* Two-Column Grid: Left Calendly Appointment Card, Right Callback Form Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           
-          {/* Card 1 (Left): Direct Appointment Booking on Calendly - Full Golden Card */}
-          <div className="lg:col-span-6 bg-gradient-to-br from-[#ECCB6E] via-[#D9A323] to-[#C28C14] text-navy rounded-3xl p-6 sm:p-8 md:p-10 border-2 border-[#D9A323] shadow-xl flex flex-col justify-between relative group hover:shadow-2xl transition-all duration-200">
+          {/* Card 1 (Left): Direct Appointment Booking on Calendly - Full Orange Card */}
+          <div className="lg:col-span-6 bg-[#E48900] text-navy rounded-3xl p-6 sm:p-8 md:p-10 border-2 border-[#E48900] flex flex-col justify-between relative group transition-all duration-200">
             <div>
               {/* Badge */}
               <div className="flex items-center gap-2 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold uppercase tracking-wider shadow-sm">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold uppercase tracking-wider">
                   <Calendar className="w-3.5 h-3.5 text-gold" />
                   INSTANT APPOINTMENT
                 </span>
@@ -188,7 +188,7 @@ export const Contact: React.FC = () => {
               </p>
 
               {/* Bruce Bergeron Host Profile Highlight */}
-              <div className="bg-[#071D49] text-white rounded-2xl p-4 sm:p-5 mb-6 flex items-center gap-4 border border-gold/30 shadow-md">
+              <div className="bg-[#071D49] text-white rounded-2xl p-4 sm:p-5 mb-6 flex items-center gap-4 border border-gold/30">
                 <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden flex-shrink-0 border-2 border-gold/50">
                   <Image
                     src="/assets/images/about-portrait.jpg"
@@ -213,7 +213,7 @@ export const Contact: React.FC = () => {
               {/* Benefit Bullet Points */}
               <div className="space-y-3 mb-8">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
+                  <div className="w-8 h-8 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Clock className="w-4 h-4 text-gold" />
                   </div>
                   <div>
@@ -227,7 +227,7 @@ export const Contact: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
+                  <div className="w-8 h-8 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0 mt-0.5">
                     <ShieldCheck className="w-4 h-4 text-gold" />
                   </div>
                   <div>
@@ -247,7 +247,7 @@ export const Contact: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsCalendlyOpen(true)}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#071D49] hover:bg-navy-light text-white font-bold text-sm sm:text-base transition-colors active:scale-[0.99] group/btn shadow-md cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#071D49] hover:bg-navy-light text-white font-bold text-sm sm:text-base transition-colors active:scale-[0.99] group/btn cursor-pointer"
               >
                 <Calendar className="w-5 h-5 text-gold" />
                 <span>Select a Time</span>
@@ -286,7 +286,7 @@ export const Contact: React.FC = () => {
                   onClick={handleReset}
                   variant="gold"
                   size="md"
-                  className="!bg-gold hover:!bg-gold-hover text-navy font-bold rounded-full px-6"
+                  className="!bg-gold border-2 border-gold hover:!bg-transparent text-navy hover:!text-gold font-bold rounded-full px-6 hover:shadow-none transition-all"
                 >
                   Submit Another Request
                 </Button>
@@ -417,7 +417,7 @@ export const Contact: React.FC = () => {
                       variant="gold"
                       size="lg"
                       disabled={isSubmitting}
-                      className="w-full !bg-gold hover:!bg-gold-hover text-navy font-bold py-3.5 rounded-full transition-colors"
+                      className="w-full !bg-gold border-2 border-gold hover:!bg-transparent text-navy hover:!text-gold font-bold py-3.5 rounded-full hover:shadow-none transition-all"
                     >
                       {isSubmitting ? "Processing Request..." : "Send Callback Request"}
                     </Button>

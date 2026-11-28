@@ -81,7 +81,7 @@ export const HighlightConsultationCard: React.FC<HighlightConsultationCardProps>
           onClick={onCtaClick || scrollToContactForm}
           className="inline-flex items-center text-navy font-bold text-sm hover:opacity-80 transition-opacity group/link"
         >
-          Request a Consultation
+          Schedule Consultation
           <ArrowRight className="w-4 h-4 ml-1.5 text-navy transition-transform group-hover/link:translate-x-1" />
         </a>
       </div>

@@ -217,7 +217,7 @@ export default function BlogPostDetail({ params }: Props) {
                       {SITE_CONFIG.owner}
                     </h4>
                     <p className="text-xs sm:text-sm text-secondaryText leading-relaxed mb-3">
-                      Tax professional since 2012 specializing in tax preparation, IRS notice defense, and individual &amp; small-business tax resolution.
+                      Tax professional since 2012 specializing in tax preparation, IRS notice defense, and individual &amp; business tax resolution.
                     </p>
                     <Link
                       href="/#about"
@@ -247,9 +247,9 @@ export default function BlogPostDetail({ params }: Props) {
                   href="/#contact-form"
                   variant="gold"
                   size="md"
-                  className="w-full text-navy font-bold justify-center"
+                  className="w-full text-navy hover:!text-gold font-bold justify-center"
                 >
-                  Request a Consultation
+                  Schedule Consultation
                 </Button>
                 <div className="mt-4 pt-4 border-t border-white/10 text-center">
                   <Link

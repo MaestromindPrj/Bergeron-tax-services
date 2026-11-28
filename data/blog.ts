@@ -84,7 +84,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: "/images/blog-debt-resolution.jpg",
     content: {
       introduction:
-        "Owing money to the IRS or state taxing authorities can feel overwhelming. Many individuals and small business owners believe their options are limited to immediate full payment or financial devastation. In reality, the tax code provides multiple structured programs designed to help taxpayers resolve their balances realistically.",
+        "Owing money to the IRS or state taxing authorities can feel overwhelming. Many individuals and business owners believe their options are limited to immediate full payment or financial devastation. In reality, the tax code provides multiple structured programs designed to help taxpayers resolve their balances realistically.",
       sections: [
         {
           heading: "Installment Agreements (Payment Plans)",
@@ -147,7 +147,7 @@ export const BLOG_POSTS: BlogPost[] = [
         {
           heading: "2. Deduction and Expense Tracking",
           body: [
-            "Small business owners and self-employed individuals must maintain substantiating documentation for all claimed deductions. Keep records of vehicle mileage logs, home office square footage calculations, utility splits, and equipment purchases.",
+            "Business owners and self-employed individuals must maintain substantiating documentation for all claimed deductions. Keep records of vehicle mileage logs, home office square footage calculations, utility splits, and equipment purchases.",
           ],
         },
         {
@@ -166,16 +166,16 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "why-proactive-tax-planning-matters-for-small-business-owners",
-    title: "Why Proactive Tax Planning Matters for Small Business Owners",
+    title: "Why Proactive Tax Planning Matters for Business Owners",
     category: "TAX PLANNING",
     description:
-      "Understand how organized records and proactive planning can help small-business owners manage tax responsibilities.",
+      "Understand how organized records and proactive planning can help business owners manage tax responsibilities.",
     date: "November 10, 2026",
     readTime: "5 min read",
     image: "/images/blog-tax-planning.jpg",
     content: {
       introduction:
-        "Many small-business owners only think about taxes once a year when filing season rolls around. However, treating tax management as a year-round proactive strategy rather than an annual compliance chore is one of the most effective ways to preserve cash flow, mitigate risk, and build long-term business wealth.",
+        "Many business owners only think about taxes once a year when filing season rolls around. However, treating tax management as a year-round proactive strategy rather than an annual compliance chore is one of the most effective ways to preserve cash flow, mitigate risk, and build long-term business wealth.",
       sections: [
         {
           heading: "The Difference Between Preparation and Planning",

@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/#contact-form" className="hover:text-white transition-colors">
-                  Request a Consultation
+                  Schedule Consultation
                 </Link>
               </li>
             </ul>
