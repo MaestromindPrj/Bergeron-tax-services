@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
 
     const apiKey = process.env.RESEND_API_KEY;
     const recipientEmail = process.env.CONTACT_NOTIFICATION_EMAIL;
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || "Bergeron Tax Services <onboarding@resend.dev>";
+    const fromEmail = process.env.CONTACT_FROM_EMAIL || "Bergeron Tax Services <bruce@bergerontaxservices.com>";
 
     if (!apiKey || !recipientEmail) {
       return NextResponse.json(
