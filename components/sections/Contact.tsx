@@ -27,12 +27,14 @@ interface FormData {
   fullName: string;
   email: string;
   phone: string;
+  message: string;
 }
 
 interface FormErrors {
   fullName?: string;
   email?: string;
   phone?: string;
+  message?: string;
 }
 
 export const Contact: React.FC = () => {
@@ -40,6 +42,7 @@ export const Contact: React.FC = () => {
     fullName: "",
     email: "",
     phone: "",
+    message: "",
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -103,6 +106,12 @@ export const Contact: React.FC = () => {
       newErrors.phone = "Please enter a valid phone number (at least 7 digits)";
     }
 
+    if (!formData.message.trim()) {
+      newErrors.message = "Please enter a brief message";
+    } else if (formData.message.length > 100) {
+      newErrors.message = "Message must be 100 characters or fewer";
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -136,7 +145,7 @@ export const Contact: React.FC = () => {
   };
 
   const handleReset = () => {
-    setFormData({ fullName: "", email: "", phone: "" });
+    setFormData({ fullName: "", email: "", phone: "", message: "" });
     setErrors({});
     setSubmitError(null);
     setIsSubmitted(false);
@@ -211,7 +220,7 @@ export const Contact: React.FC = () => {
               </div>
 
               {/* Benefit Bullet Points */}
-              <div className="space-y-3 mb-8">
+              <div className="space-y-4 mb-8">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Clock className="w-4 h-4 text-gold" />
@@ -236,6 +245,20 @@ export const Contact: React.FC = () => {
                     </h5>
                     <p className="text-navy/80 text-xs leading-relaxed font-medium">
                       Calendar invites and meeting links are automatically generated and sent to your email.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <CheckCircle2 className="w-4 h-4 text-gold" />
+                  </div>
+                  <div>
+                    <h5 className="text-xs sm:text-sm font-bold text-navy">
+                      Clear Actionable Next Steps
+                    </h5>
+                    <p className="text-navy/80 text-xs leading-relaxed font-medium">
+                      Walk away with an honest assessment of your IRS or state resolution options.
                     </p>
                   </div>
                 </div>
@@ -281,6 +304,7 @@ export const Contact: React.FC = () => {
                 <div className="bg-[#051535] rounded-xl p-4 text-xs text-slate-300 text-left max-w-sm mx-auto mb-6 space-y-1.5 border border-white/10">
                   <div><strong className="text-white">Email:</strong> {formData.email}</div>
                   <div><strong className="text-white">Phone:</strong> {formData.phone}</div>
+                  <div><strong className="text-white">Message:</strong> {formData.message}</div>
                 </div>
                 <Button
                   onClick={handleReset}
@@ -406,6 +430,43 @@ export const Contact: React.FC = () => {
                       <p className="mt-1.5 text-xs text-red-300 flex items-center gap-1 font-medium">
                         <AlertCircle className="w-3.5 h-3.5" />
                         {errors.phone}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Message */}
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label
+                        htmlFor="message"
+                        className="block text-xs font-bold text-slate-200 uppercase tracking-wider"
+                      >
+                        Message
+                      </label>
+                      <span className="text-[11px] font-medium text-slate-300">
+                        {formData.message.length}/100
+                      </span>
+                    </div>
+                    <textarea
+                      id="message"
+                      rows={3}
+                      maxLength={100}
+                      value={formData.message}
+                      onChange={(e) => {
+                        setFormData({ ...formData, message: e.target.value.slice(0, 100) });
+                        if (errors.message) setErrors({ ...errors, message: undefined });
+                      }}
+                      placeholder="Briefly describe your tax question (max 100 characters)"
+                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all resize-none ${
+                        errors.message
+                          ? "border-red-400 focus:ring-red-200"
+                          : "border-slate-200 focus:border-gold"
+                      }`}
+                    />
+                    {errors.message && (
+                      <p className="mt-1.5 text-xs text-red-300 flex items-center gap-1 font-medium">
+                        <AlertCircle className="w-3.5 h-3.5" />
+                        {errors.message}
                       </p>
                     )}
                   </div>

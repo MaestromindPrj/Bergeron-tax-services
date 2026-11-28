@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { fullName, email, phone } = body;
+    const { fullName, email, phone, message } = body;
 
     // Server-side validation
     if (!fullName || typeof fullName !== "string" || fullName.trim().length < 2) {
@@ -27,6 +27,20 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!message || typeof message !== "string" || !message.trim()) {
+      return NextResponse.json(
+        { error: "A brief message is required." },
+        { status: 400 }
+      );
+    }
+
+    if (message.trim().length > 100) {
+      return NextResponse.json(
+        { error: "Message must be 100 characters or fewer." },
+        { status: 400 }
+      );
+    }
+
     const apiKey = process.env.RESEND_API_KEY;
     const recipientEmail = process.env.CONTACT_NOTIFICATION_EMAIL;
     const fromEmail = process.env.CONTACT_FROM_EMAIL || "Bergeron Tax Services <onboarding@resend.dev>";
@@ -38,9 +52,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const escapeHtml = (str: string) =>
+      str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
     const cleanName = fullName.trim();
     const cleanEmail = email.trim();
     const cleanPhone = phone.trim();
+    const cleanMessage = escapeHtml(message.trim());
     const timestamp = new Date().toLocaleString("en-US", {
       timeZone: "America/New_York",
       dateStyle: "full",
@@ -102,6 +125,14 @@ export async function POST(req: NextRequest) {
               <a href="tel:${cleanPhone.replace(/\s+/g, '')}" style="color: #071D49; font-weight: 600; text-decoration: underline;">
                 ${cleanPhone}
               </a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 700; color: #071D49; text-transform: uppercase; vertical-align: top;">
+              Message
+            </td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 15px; color: #17243A; line-height: 1.5;">
+              ${cleanMessage}
             </td>
           </tr>
           <tr>
