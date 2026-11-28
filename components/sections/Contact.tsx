@@ -498,10 +498,12 @@ export const Contact: React.FC = () => {
       </div>
 
       {/* Calendly Booking Modal Overlay */}
-      <CalendlyModal
-        isOpen={isCalendlyOpen}
-        onClose={() => setIsCalendlyOpen(false)}
-      />
+      {isCalendlyOpen && (
+        <CalendlyModal
+          isOpen={isCalendlyOpen}
+          onClose={() => setIsCalendlyOpen(false)}
+        />
+      )}
     </section>
   );
 };
