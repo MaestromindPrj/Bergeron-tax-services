@@ -154,18 +154,18 @@ export const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-20 md:py-28 bg-white text-darkSlate scroll-mt-20"
+      className="py-20 md:py-28 bg-[#071D49] text-white scroll-mt-20"
     >
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
         <div className="max-w-3xl mb-14 md:mb-16">
-          <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold-deep uppercase block mb-3">
+          <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold uppercase block mb-3">
             TWO WAYS TO CONNECT
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-navy leading-[1.18] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.18] mb-4">
             Let&apos;s Discuss Your Tax Situation.
           </h2>
-          <p className="text-secondaryText text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
             Choose the method that works best for you: book a 30-minute appointment directly on Bruce&apos;s live calendar, or send a quick message to request a callback.
           </p>
         </div>
@@ -285,26 +285,26 @@ export const Contact: React.FC = () => {
           {/* Card 2 (Right): Send a Message / Callback Request Form */}
           <div
             id="contact-form"
-            className="lg:col-span-6 bg-[#071D49] text-white rounded-3xl p-6 sm:p-8 md:p-10 border border-white/15 flex flex-col justify-between scroll-mt-28"
+            className="lg:col-span-6 bg-white text-darkSlate rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200 shadow-xl flex flex-col justify-between scroll-mt-28"
           >
             {isSubmitted ? (
               <div className="py-10 text-center my-auto">
-                <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-5 border border-emerald-500/40">
+                <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-5 border border-emerald-200">
                   <CheckCircle2 className="w-9 h-9" />
                 </div>
-                <span className="inline-block px-3.5 py-1 bg-gold/20 text-gold text-xs font-semibold rounded-full border border-gold/40 mb-3">
+                <span className="inline-block px-3.5 py-1 bg-gold/15 text-gold text-xs font-semibold rounded-full border border-gold/40 mb-3">
                   Inquiry Sent Successfully
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">
+                <h3 className="text-2xl sm:text-3xl font-bold text-navy mb-2">
                   Consultation Request Received
                 </h3>
-                <p className="text-slate-300 text-sm leading-relaxed max-w-md mx-auto mb-6">
+                <p className="text-secondaryText text-sm leading-relaxed max-w-md mx-auto mb-6">
                   Thank you, <strong className="text-gold">{formData.fullName}</strong>! Your inquiry has been sent directly to Bruce. He will review your details and contact you shortly.
                 </p>
-                <div className="bg-[#051535] rounded-xl p-4 text-xs text-slate-300 text-left max-w-sm mx-auto mb-6 space-y-1.5 border border-white/10">
-                  <div><strong className="text-white">Email:</strong> {formData.email}</div>
-                  <div><strong className="text-white">Phone:</strong> {formData.phone}</div>
-                  <div><strong className="text-white">Message:</strong> {formData.message}</div>
+                <div className="bg-lightGrey rounded-xl p-4 text-xs text-darkSlate text-left max-w-sm mx-auto mb-6 space-y-1.5 border border-lightGrey-border">
+                  <div><strong className="text-navy">Email:</strong> {formData.email}</div>
+                  <div><strong className="text-navy">Phone:</strong> {formData.phone}</div>
+                  <div><strong className="text-navy">Message:</strong> {formData.message}</div>
                 </div>
                 <Button
                   onClick={handleReset}
@@ -319,24 +319,24 @@ export const Contact: React.FC = () => {
               <div>
                 {/* Badge */}
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-gold text-xs font-bold uppercase tracking-wider border border-white/15">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold uppercase tracking-wider">
                     <Mail className="w-3.5 h-3.5 text-gold" />
                     PREFER A CALLBACK?
                   </span>
                 </div>
 
                 {/* Title & Description */}
-                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                <h3 className="text-2xl sm:text-3xl font-bold text-navy tracking-tight mb-3">
                   Request a Callback or Inquiry
                 </h3>
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                <p className="text-secondaryText text-sm sm:text-base leading-relaxed mb-6">
                   Leave your contact details below and describe your tax questions. Bruce will personally review your information and get back to you promptly.
                 </p>
 
                 <form id="consultation-form" onSubmit={handleSubmit} noValidate className="space-y-5">
                   {submitError && (
-                    <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-200 text-xs flex items-start gap-2.5">
-                      <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                    <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5">
+                      <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
                       <span>{submitError}</span>
                     </div>
                   )}
@@ -345,7 +345,7 @@ export const Contact: React.FC = () => {
                   <div>
                     <label
                       htmlFor="fullName"
-                      className="block text-xs font-bold text-slate-200 uppercase tracking-wider mb-2"
+                      className="block text-xs font-bold text-navy uppercase tracking-wider mb-2"
                     >
                       Full Name
                     </label>
@@ -358,14 +358,14 @@ export const Contact: React.FC = () => {
                         if (errors.fullName) setErrors({ ...errors, fullName: undefined });
                       }}
                       placeholder="e.g. John Doe"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
+                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-lightGrey focus:bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
                         errors.fullName
                           ? "border-red-400 focus:ring-red-200"
-                          : "border-slate-200 focus:border-gold"
+                          : "border-slate-300 focus:border-gold"
                       }`}
                     />
                     {errors.fullName && (
-                      <p className="mt-1.5 text-xs text-red-300 flex items-center gap-1 font-medium">
+                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
                         <AlertCircle className="w-3.5 h-3.5" />
                         {errors.fullName}
                       </p>
@@ -376,7 +376,7 @@ export const Contact: React.FC = () => {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-bold text-slate-200 uppercase tracking-wider mb-2"
+                      className="block text-xs font-bold text-navy uppercase tracking-wider mb-2"
                     >
                       Email Address
                     </label>
@@ -389,14 +389,14 @@ export const Contact: React.FC = () => {
                         if (errors.email) setErrors({ ...errors, email: undefined });
                       }}
                       placeholder="you@example.com"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
+                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-lightGrey focus:bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
                         errors.email
                           ? "border-red-400 focus:ring-red-200"
-                          : "border-slate-200 focus:border-gold"
+                          : "border-slate-300 focus:border-gold"
                       }`}
                     />
                     {errors.email && (
-                      <p className="mt-1.5 text-xs text-red-300 flex items-center gap-1 font-medium">
+                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
                         <AlertCircle className="w-3.5 h-3.5" />
                         {errors.email}
                       </p>
@@ -407,7 +407,7 @@ export const Contact: React.FC = () => {
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block text-xs font-bold text-slate-200 uppercase tracking-wider mb-2"
+                      className="block text-xs font-bold text-navy uppercase tracking-wider mb-2"
                     >
                       Phone Number
                     </label>
@@ -420,14 +420,14 @@ export const Contact: React.FC = () => {
                         if (errors.phone) setErrors({ ...errors, phone: undefined });
                       }}
                       placeholder="(555) 000-0000"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
+                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-lightGrey focus:bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
                         errors.phone
                           ? "border-red-400 focus:ring-red-200"
-                          : "border-slate-200 focus:border-gold"
+                          : "border-slate-300 focus:border-gold"
                       }`}
                     />
                     {errors.phone && (
-                      <p className="mt-1.5 text-xs text-red-300 flex items-center gap-1 font-medium">
+                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
                         <AlertCircle className="w-3.5 h-3.5" />
                         {errors.phone}
                       </p>
@@ -439,11 +439,11 @@ export const Contact: React.FC = () => {
                     <div className="flex items-center justify-between mb-2">
                       <label
                         htmlFor="message"
-                        className="block text-xs font-bold text-slate-200 uppercase tracking-wider"
+                        className="block text-xs font-bold text-navy uppercase tracking-wider"
                       >
                         Message
                       </label>
-                      <span className="text-[11px] font-medium text-slate-300">
+                      <span className="text-[11px] font-medium text-secondaryText">
                         {formData.message.length}/100
                       </span>
                     </div>
@@ -457,14 +457,14 @@ export const Contact: React.FC = () => {
                         if (errors.message) setErrors({ ...errors, message: undefined });
                       }}
                       placeholder="Briefly describe your tax question (max 100 characters)"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all resize-none ${
+                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-lightGrey focus:bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all resize-none ${
                         errors.message
                           ? "border-red-400 focus:ring-red-200"
-                          : "border-slate-200 focus:border-gold"
+                          : "border-slate-300 focus:border-gold"
                       }`}
                     />
                     {errors.message && (
-                      <p className="mt-1.5 text-xs text-red-300 flex items-center gap-1 font-medium">
+                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
                         <AlertCircle className="w-3.5 h-3.5" />
                         {errors.message}
                       </p>
@@ -475,17 +475,17 @@ export const Contact: React.FC = () => {
                   <div className="pt-2">
                     <Button
                       type="submit"
-                      variant="gold"
+                      variant="navy"
                       size="lg"
                       disabled={isSubmitting}
-                      className="w-full !bg-gold border-2 border-gold hover:!bg-transparent text-navy hover:!text-gold font-bold py-3.5 rounded-full hover:shadow-none transition-all"
+                      className="w-full !bg-[#071D49] hover:!bg-navy-light text-white font-bold py-3.5 rounded-full transition-all"
                     >
                       {isSubmitting ? "Processing Request..." : "Send Callback Request"}
                     </Button>
                   </div>
 
                   <div className="text-center pt-1">
-                    <p className="text-xs text-slate-300">
+                    <p className="text-xs text-secondaryText">
                       Strictly confidential • Your information is never shared with third parties.
                     </p>
                   </div>

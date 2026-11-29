@@ -6,7 +6,6 @@ import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
 import { Process } from "@/components/sections/Process";
 import { Approach } from "@/components/sections/Approach";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { Blog } from "@/components/sections/Blog";
 import { Contact } from "@/components/sections/Contact";
 
@@ -32,13 +31,10 @@ export default function HomePage() {
         {/* 06. Professional Approach */}
         <Approach />
 
-        {/* 07. Testimonials */}
-        <Testimonials />
-
-        {/* 08. Blog / Tax Resources */}
+        {/* 07. Blog / Tax Resources */}
         <Blog />
 
-        {/* 09. Contact Section */}
+        {/* 08. Contact Section */}
         <Contact />
       </main>
 

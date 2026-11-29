@@ -21,7 +21,6 @@ export const Navbar: React.FC = () => {
     { label: "About", href: "/#about", id: "about" },
     { label: "Services", href: "/#services", id: "services" },
     { label: "Our Process", href: "/#process", id: "process" },
-    { label: "Testimonials", href: "/#testimonials", id: "testimonials" },
     { label: "Blog", href: isBlogPage ? "/blog" : "/#blog", id: "blog" },
   ];
 
@@ -46,7 +45,7 @@ export const Navbar: React.FC = () => {
 
     // 2. High-performance IntersectionObserver (eliminates getBoundingClientRect layout thrashing)
     if (window.location.pathname === "/") {
-      const sectionIds = ["home", "about", "services", "process", "testimonials", "blog"];
+      const sectionIds = ["home", "about", "services", "process", "blog"];
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {

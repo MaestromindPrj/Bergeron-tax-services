@@ -13,9 +13,9 @@ interface FeaturedBlogCardProps {
 export const FeaturedBlogCard: React.FC<FeaturedBlogCardProps> = ({ post }) => {
   return (
     <article
-      className="bg-white rounded-2xl overflow-hidden shadow-lg border border-white/20 hover:-translate-y-1.5 transition-all duration-200 grid grid-cols-1 md:grid-cols-12 group"
+      className="bg-[#071D49] rounded-2xl overflow-hidden shadow-lg border border-white/10 hover:-translate-y-1.5 transition-all duration-200 grid grid-cols-1 md:grid-cols-12 group"
     >
-      <div className="relative md:col-span-5 h-64 md:h-auto min-h-[260px] overflow-hidden bg-slate-100">
+      <div className="relative md:col-span-5 h-64 md:h-auto min-h-[260px] overflow-hidden bg-slate-900">
         <Image
           src={post.image}
           alt={post.title}
@@ -32,21 +32,21 @@ export const FeaturedBlogCard: React.FC<FeaturedBlogCardProps> = ({ post }) => {
 
       <div className="md:col-span-7 p-7 md:p-10 flex flex-col justify-between">
         <div>
-          <span className="text-xs font-bold tracking-wider text-gold-deep uppercase block mb-2.5">
+          <span className="text-xs font-bold tracking-wider text-gold uppercase block mb-2.5">
             {post.category}
           </span>
-          <h3 className="text-darkSlate font-bold text-xl md:text-2xl mb-3 tracking-tight leading-snug group-hover:text-navy transition-colors">
+          <h3 className="text-white font-bold text-xl md:text-2xl mb-3 tracking-tight leading-snug group-hover:text-gold transition-colors">
             <Link href={`/blog/${post.slug}`} className="hover:underline">
               {post.title}
             </Link>
           </h3>
-          <p className="text-secondaryText text-sm md:text-base leading-relaxed mb-6">
+          <p className="text-slate-300 text-sm md:text-base leading-relaxed mb-6">
             {post.description}
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-4 border-t border-slate-100 gap-4">
-          <div className="flex items-center text-xs text-secondaryText gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-4 border-t border-white/10 gap-4">
+          <div className="flex items-center text-xs text-slate-400 gap-4">
             <span className="flex items-center">
               <Calendar className="w-3.5 h-3.5 mr-1.5 text-slate-400" />
               {post.date}
@@ -58,10 +58,10 @@ export const FeaturedBlogCard: React.FC<FeaturedBlogCardProps> = ({ post }) => {
           </div>
           <Link
             href={`/blog/${post.slug}`}
-            className="inline-flex items-center text-sm font-semibold text-darkSlate hover:text-gold-deep transition-colors group/link"
+            className="inline-flex items-center text-sm font-semibold text-gold hover:text-white transition-colors group/link"
           >
             Read Article
-            <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover/link:translate-x-1" />
+            <ArrowRight className="w-4 h-4 ml-1.5 text-current transition-transform group-hover/link:translate-x-1" />
           </Link>
         </div>
       </div>

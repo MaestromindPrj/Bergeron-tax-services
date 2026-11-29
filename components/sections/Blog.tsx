@@ -13,7 +13,7 @@ export const Blog: React.FC = () => {
   return (
     <section
       id="blog"
-      className="py-20 md:py-28 bg-[#071D49] text-white"
+      className="py-20 md:py-28 bg-white text-darkSlate"
     >
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
@@ -21,12 +21,12 @@ export const Blog: React.FC = () => {
           <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold uppercase block mb-3">
             BLOG / TAX RESOURCES
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.18] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-navy leading-[1.18] mb-4">
             Insights to Help You
             <br />
             Navigate Your Taxes.
           </h2>
-          <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+          <p className="text-secondaryText text-sm md:text-base leading-relaxed">
             Explore practical tax insights, helpful guidance and educational resources for individuals and business owners.
           </p>
         </div>
@@ -39,7 +39,7 @@ export const Blog: React.FC = () => {
         {/* 3 Additional Article Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 items-stretch">
           {additionalPosts.map((post, index) => (
-            <BlogGridCard key={post.slug} post={post} index={index} />
+            <BlogGridCard key={post.slug} post={post} index={index} variant="blue" />
           ))}
         </div>
 
