@@ -148,7 +148,7 @@ export async function POST(req: NextRequest) {
 
       <!-- Quick Action Buttons -->
       <div style="text-align: center; margin-bottom: 12px;">
-        <a href="mailto:${cleanEmail}?subject=Re:%20Initial%20Consultation%20-%20Bergeron%20Tax%20Services" 
+        <a href="mailto:${cleanEmail}" 
            style="display: inline-block; background-color: #E48900; color: #ffffff; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 9999px; text-decoration: none; margin-right: 12px;">
           Reply to ${cleanName.split(" ")[0]}
         </a>
