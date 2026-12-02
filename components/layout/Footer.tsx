@@ -143,6 +143,14 @@ export const Footer: React.FC = () => {
           <p>
             &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. All rights reserved.
           </p>
+          <div className="flex items-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-navy underline underline-offset-4 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-service" className="hover:text-navy underline underline-offset-4 transition-colors">
+              Terms of Service
+            </Link>
+          </div>
           <p className="text-navy font-semibold tracking-wide">
             Knowledge. Integrity. Personal attention.
           </p>

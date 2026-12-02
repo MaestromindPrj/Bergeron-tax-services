@@ -2,20 +2,18 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Calendar,
-  ExternalLink,
   Clock,
-  UserCheck,
   ShieldCheck,
   CheckCircle2,
-  AlertCircle,
   Mail,
-  Phone,
-  Sparkles,
+  MessageSquare,
+  ArrowRight,
+  ExternalLink,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { Button } from "@/components/ui/Button";
 import { SITE_CONFIG } from "@/lib/config";
 
 const CalendlyModal = dynamic(
@@ -23,32 +21,7 @@ const CalendlyModal = dynamic(
   { ssr: false }
 );
 
-interface FormData {
-  fullName: string;
-  email: string;
-  phone: string;
-  message: string;
-}
-
-interface FormErrors {
-  fullName?: string;
-  email?: string;
-  phone?: string;
-  message?: string;
-}
-
 export const Contact: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>({
-    fullName: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
 
   React.useEffect(() => {
@@ -59,15 +32,11 @@ export const Contact: React.FC = () => {
           setIsCalendlyOpen(true);
         } else if (hash === "#contact" || hash === "#contact-form") {
           setTimeout(() => {
-            const formCard =
+            const target =
               document.getElementById("contact-form") ||
               document.getElementById("contact");
-            if (formCard) {
-              formCard.scrollIntoView({ behavior: "smooth", block: "center" });
-              const input = document.getElementById("fullName");
-              if (input) {
-                input.focus({ preventScroll: true });
-              }
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
             }
           }, 300);
         }
@@ -85,72 +54,6 @@ export const Contact: React.FC = () => {
     };
   }, []);
 
-  const validate = (): boolean => {
-    const newErrors: FormErrors = {};
-
-    if (!formData.fullName.trim()) {
-      newErrors.fullName = "Please enter your full name";
-    } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = "Full name must be at least 2 characters";
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = "Please enter your email address";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address";
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = "Please enter your phone number";
-    } else if (formData.phone.replace(/\D/g, "").length < 7) {
-      newErrors.phone = "Please enter a valid phone number (at least 7 digits)";
-    }
-
-    if (!formData.message.trim()) {
-      newErrors.message = "Please enter a brief message";
-    } else if (formData.message.length > 100) {
-      newErrors.message = "Message must be 100 characters or fewer";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-
-    setIsSubmitting(true);
-    setSubmitError(null);
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to send consultation request. Please try again.");
-      }
-
-      setIsSubmitted(true);
-    } catch (err: any) {
-      setSubmitError(err.message || "Failed to connect to the mail server. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleReset = () => {
-    setFormData({ fullName: "", email: "", phone: "", message: "" });
-    setErrors({});
-    setSubmitError(null);
-    setIsSubmitted(false);
-  };
-
   return (
     <section
       id="contact"
@@ -166,13 +69,12 @@ export const Contact: React.FC = () => {
             Let&apos;s Discuss Your Tax Situation.
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Choose the method that works best for you: book a 30-minute appointment directly on Bruce&apos;s live calendar, or send a quick message to request a callback.
+            Choose the method that works best for you: book a 30-minute appointment directly on Bruce&apos;s live calendar, or message us directly via live chat or email.
           </p>
         </div>
 
-        {/* Two-Column Grid: Left Calendly Appointment Card, Right Callback Form Card */}
+        {/* Two-Column Grid: Left Calendly Appointment Card, Right Direct Contact & Live Chat Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          
           {/* Card 1 (Left): Direct Appointment Booking on Calendly - Full Orange Card */}
           <div className="lg:col-span-6 bg-[#E48900] text-navy rounded-3xl p-6 sm:p-8 md:p-10 border-2 border-[#E48900] flex flex-col justify-between relative group transition-all duration-200">
             <div>
@@ -282,218 +184,125 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Card 2 (Right): Send a Message / Callback Request Form */}
+          {/* Card 2 (Right): Direct Contact & Live Chat (No phone-collecting form per A2P chat widget compliance) */}
           <div
             id="contact-form"
             className="lg:col-span-6 bg-white text-darkSlate rounded-3xl p-6 sm:p-8 md:p-10 border border-slate-200 shadow-xl flex flex-col justify-between scroll-mt-28"
           >
-            {isSubmitted ? (
-              <div className="py-10 text-center my-auto">
-                <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-5 border border-emerald-200">
-                  <CheckCircle2 className="w-9 h-9" />
-                </div>
-                <span className="inline-block px-3.5 py-1 bg-gold/15 text-gold text-xs font-semibold rounded-full border border-gold/40 mb-3">
-                  Inquiry Sent Successfully
+            <div>
+              {/* 1. Small Label */}
+              <div className="flex items-center gap-2 mb-4">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold uppercase tracking-wider">
+                  <MessageSquare className="w-3.5 h-3.5 text-gold" />
+                  DIRECT CONTACT &amp; LIVE CHAT
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-navy mb-2">
-                  Consultation Request Received
-                </h3>
-                <p className="text-secondaryText text-sm leading-relaxed max-w-md mx-auto mb-6">
-                  Thank you, <strong className="text-gold">{formData.fullName}</strong>! Your inquiry has been sent directly to Bruce. He will review your details and contact you shortly.
-                </p>
-                <div className="bg-lightGrey rounded-xl p-4 text-xs text-darkSlate text-left max-w-sm mx-auto mb-6 space-y-1.5 border border-lightGrey-border">
-                  <div><strong className="text-navy">Email:</strong> {formData.email}</div>
-                  <div><strong className="text-navy">Phone:</strong> {formData.phone}</div>
-                  <div><strong className="text-navy">Message:</strong> {formData.message}</div>
-                </div>
-                <Button
-                  onClick={handleReset}
-                  variant="gold"
-                  size="md"
-                  className="!bg-gold border-2 border-gold hover:!bg-transparent text-navy hover:!text-gold font-bold rounded-full px-6 hover:shadow-none transition-all"
-                >
-                  Submit Another Request
-                </Button>
               </div>
-            ) : (
-              <div>
-                {/* Badge */}
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-gold text-xs font-bold uppercase tracking-wider">
-                    <Mail className="w-3.5 h-3.5 text-gold" />
-                    PREFER A CALLBACK?
-                  </span>
-                </div>
 
-                {/* Title & Description */}
-                <h3 className="text-2xl sm:text-3xl font-bold text-navy tracking-tight mb-3">
-                  Request a Callback or Inquiry
-                </h3>
-                <p className="text-secondaryText text-sm sm:text-base leading-relaxed mb-6">
-                  Leave your contact details below and describe your tax questions. Bruce will personally review your information and get back to you promptly.
-                </p>
+              {/* 2. Heading & 3. Description */}
+              <h3 className="text-2xl sm:text-3xl font-bold text-navy tracking-tight mb-3">
+                Have a Quick Question?
+              </h3>
+              <p className="text-secondaryText text-sm sm:text-base leading-relaxed mb-6">
+                Have questions about your tax situation? Connect with Bruce directly through live chat or email. Every inquiry receives personal attention.
+              </p>
 
-                <form id="consultation-form" onSubmit={handleSubmit} noValidate className="space-y-5">
-                  {submitError && (
-                    <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5">
-                      <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-                      <span>{submitError}</span>
-                    </div>
-                  )}
-
-                  {/* Full Name */}
+              {/* 4. Prominent Dark Navy Live Chat Card */}
+              <div className="bg-[#071D49] text-white rounded-2xl p-6 mb-5 border border-white/10">
+                <div className="flex items-start gap-4 mb-5">
+                  <div className="w-11 h-11 rounded-xl bg-gold text-navy flex items-center justify-center flex-shrink-0">
+                    <MessageSquare className="w-5 h-5 stroke-[2]" />
+                  </div>
                   <div>
-                    <label
-                      htmlFor="fullName"
-                      className="block text-xs font-bold text-navy uppercase tracking-wider mb-2"
-                    >
-                      Full Name
-                    </label>
-                    <input
-                      id="fullName"
-                      type="text"
-                      value={formData.fullName}
-                      onChange={(e) => {
-                        setFormData({ ...formData, fullName: e.target.value });
-                        if (errors.fullName) setErrors({ ...errors, fullName: undefined });
-                      }}
-                      placeholder="e.g. John Doe"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-lightGrey focus:bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
-                        errors.fullName
-                          ? "border-red-400 focus:ring-red-200"
-                          : "border-slate-300 focus:border-gold"
-                      }`}
-                    />
-                    {errors.fullName && (
-                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
-                        <AlertCircle className="w-3.5 h-3.5" />
-                        {errors.fullName}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Email Address */}
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-xs font-bold text-navy uppercase tracking-wider mb-2"
-                    >
-                      Email Address
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => {
-                        setFormData({ ...formData, email: e.target.value });
-                        if (errors.email) setErrors({ ...errors, email: undefined });
-                      }}
-                      placeholder="you@example.com"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-lightGrey focus:bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
-                        errors.email
-                          ? "border-red-400 focus:ring-red-200"
-                          : "border-slate-300 focus:border-gold"
-                      }`}
-                    />
-                    {errors.email && (
-                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
-                        <AlertCircle className="w-3.5 h-3.5" />
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Phone Number */}
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="block text-xs font-bold text-navy uppercase tracking-wider mb-2"
-                    >
-                      Phone Number
-                    </label>
-                    <input
-                      id="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => {
-                        setFormData({ ...formData, phone: e.target.value });
-                        if (errors.phone) setErrors({ ...errors, phone: undefined });
-                      }}
-                      placeholder="(555) 000-0000"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-lightGrey focus:bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all ${
-                        errors.phone
-                          ? "border-red-400 focus:ring-red-200"
-                          : "border-slate-300 focus:border-gold"
-                      }`}
-                    />
-                    {errors.phone && (
-                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
-                        <AlertCircle className="w-3.5 h-3.5" />
-                        {errors.phone}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Message */}
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <label
-                        htmlFor="message"
-                        className="block text-xs font-bold text-navy uppercase tracking-wider"
-                      >
-                        Message
-                      </label>
-                      <span className="text-[11px] font-medium text-secondaryText">
-                        {formData.message.length}/100
-                      </span>
-                    </div>
-                    <textarea
-                      id="message"
-                      rows={3}
-                      maxLength={100}
-                      value={formData.message}
-                      onChange={(e) => {
-                        setFormData({ ...formData, message: e.target.value.slice(0, 100) });
-                        if (errors.message) setErrors({ ...errors, message: undefined });
-                      }}
-                      placeholder="Briefly describe your tax question (max 100 characters)"
-                      className={`w-full px-4 py-3 text-sm rounded-xl border bg-lightGrey focus:bg-white text-darkSlate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-all resize-none ${
-                        errors.message
-                          ? "border-red-400 focus:ring-red-200"
-                          : "border-slate-300 focus:border-gold"
-                      }`}
-                    />
-                    {errors.message && (
-                      <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1 font-medium">
-                        <AlertCircle className="w-3.5 h-3.5" />
-                        {errors.message}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Submit Button */}
-                  <div className="pt-2">
-                    <Button
-                      type="submit"
-                      variant="navy"
-                      size="lg"
-                      disabled={isSubmitting}
-                      className="w-full !bg-[#071D49] hover:!bg-navy-light text-white font-bold py-3.5 rounded-full transition-all"
-                    >
-                      {isSubmitting ? "Processing Request..." : "Send Callback Request"}
-                    </Button>
-                  </div>
-
-                  <div className="text-center pt-1">
-                    <p className="text-xs text-secondaryText">
-                      Strictly confidential • Your information is never shared with third parties.
+                    <h4 className="text-lg font-bold text-white tracking-tight mb-1">
+                      Chat with our team
+                    </h4>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      Message us directly via the live chat widget in the bottom-right corner for quick answers or SMS updates.
                     </p>
                   </div>
-                </form>
-              </div>
-            )}
-          </div>
+                </div>
 
+                <button
+                  type="button"
+                  onClick={() => {
+                    const widget = document.querySelector("chat-widget") as HTMLElement | null;
+                    const launcher = widget?.shadowRoot?.querySelector("button") as HTMLButtonElement | null;
+                    if (launcher) {
+                      launcher.click();
+                    } else {
+                      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+                    }
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold border-2 border-gold hover:bg-transparent text-navy hover:text-gold font-bold text-sm transition-all cursor-pointer group/chat"
+                >
+                  <span>Start a conversation</span>
+                  <ArrowRight className="w-4 h-4 text-current transition-transform group-hover/chat:translate-x-1" />
+                </button>
+              </div>
+
+              {/* 5. Compact Horizontal Contact Rows */}
+              <div className="space-y-3 mb-6">
+                {/* Email Bruce Row */}
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="flex items-center justify-between gap-3 bg-lightGrey hover:bg-lightGrey-hover rounded-xl px-4 py-3.5 border border-slate-200/90 transition-colors group/row"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-secondaryText">
+                        Email Bruce
+                      </span>
+                      <span className="block text-sm font-semibold text-navy group-hover/row:text-gold transition-colors truncate">
+                        {SITE_CONFIG.email}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-navy group-hover/row:text-gold group-hover/row:translate-x-0.5 transition-all flex-shrink-0" />
+                </a>
+
+                {/* Connect on LinkedIn Row */}
+                <a
+                  href={SITE_CONFIG.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 bg-lightGrey hover:bg-lightGrey-hover rounded-xl px-4 py-3.5 border border-slate-200/90 transition-colors group/row"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-lg bg-navy text-gold flex items-center justify-center flex-shrink-0">
+                      <ExternalLink className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-secondaryText">
+                        Connect on LinkedIn
+                      </span>
+                      <span className="block text-sm font-semibold text-navy group-hover/row:text-gold transition-colors truncate">
+                        View Bruce Bergeron&apos;s Profile
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-navy group-hover/row:text-gold group-hover/row:translate-x-0.5 transition-all flex-shrink-0" />
+                </a>
+              </div>
+            </div>
+
+            {/* 7. Confidentiality Note & Compliance Links */}
+            <div className="pt-4 border-t border-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-secondaryText">
+                <span>Strictly confidential • Your information is never shared.</span>
+                <div className="flex items-center gap-4 font-semibold text-navy">
+                  <Link href="/privacy-policy" className="hover:text-gold underline underline-offset-4 transition-colors">
+                    Privacy Policy
+                  </Link>
+                  <Link href="/terms-of-service" className="hover:text-gold underline underline-offset-4 transition-colors">
+                    Terms of Service
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

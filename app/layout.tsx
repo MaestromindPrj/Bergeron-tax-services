@@ -6,6 +6,7 @@ import "@fontsource/inter/700.css";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/config";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { LeadConnectorWidget } from "@/components/providers/LeadConnectorWidget";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.meta.url),
@@ -78,6 +79,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <SmoothScroll>{children}</SmoothScroll>
+        <LeadConnectorWidget />
       </body>
     </html>
   );

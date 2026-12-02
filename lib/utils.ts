@@ -18,18 +18,12 @@ export function scrollToContactForm(e?: React.MouseEvent) {
 
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => {
-          const input = document.getElementById("fullName");
-          if (input) {
-            input.focus({ preventScroll: true });
-          }
-        }, 500);
         return;
       }
     }
 
-    // If not on homepage or element not found, navigate to /#contact-form
-    window.location.href = "/#contact-form";
+    // If not on homepage or element not found, navigate to /#contact
+    window.location.href = "/#contact";
   }
 }
 
