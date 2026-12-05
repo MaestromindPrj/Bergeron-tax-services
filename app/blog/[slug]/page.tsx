@@ -42,9 +42,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} | ${SITE_CONFIG.name}`,
     description: post.description,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.description,
+      url: `${SITE_CONFIG.meta.url}/blog/${post.slug}`,
       type: "article",
       images: [
         {
@@ -71,8 +75,37 @@ export default function BlogPostDetail({ params }: Props) {
     2
   );
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    image: `${SITE_CONFIG.meta.url}${post.image}`,
+    datePublished: post.date,
+    author: {
+      "@type": "Person",
+      name: SITE_CONFIG.owner,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_CONFIG.meta.url}/logo/bts-logo.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_CONFIG.meta.url}/blog/${post.slug}`,
+    },
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-darkSlate">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <Navbar />
 
       <main className="flex-1 pb-20">

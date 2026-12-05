@@ -9,6 +9,9 @@ export const metadata = {
   title: "Privacy Policy",
   description:
     "Privacy Policy for Bergeron Tax Services, including how we handle personal information and SMS messaging consent.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

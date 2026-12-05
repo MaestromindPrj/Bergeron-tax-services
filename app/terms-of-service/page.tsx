@@ -9,6 +9,9 @@ export const metadata = {
   title: "Terms of Service",
   description:
     "Terms of Service and SMS Messaging Terms & Conditions for Bergeron Tax Services.",
+  alternates: {
+    canonical: "/terms-of-service",
+  },
 };
 
 export default function TermsOfServicePage() {

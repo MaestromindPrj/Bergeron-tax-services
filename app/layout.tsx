@@ -7,9 +7,17 @@ import "./globals.css";
 import { SITE_CONFIG } from "@/lib/config";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { LeadConnectorWidget } from "@/components/providers/LeadConnectorWidget";
+import { StructuredData } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.meta.url),
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   title: {
     default: SITE_CONFIG.meta.title,
     template: `%s | ${SITE_CONFIG.name}`,
@@ -78,6 +86,7 @@ export default function RootLayout({
         className="min-h-screen bg-white text-darkSlate font-sans antialiased selection:bg-gold/30 selection:text-navy"
         suppressHydrationWarning
       >
+        <StructuredData />
         <SmoothScroll>{children}</SmoothScroll>
         <LeadConnectorWidget />
       </body>
