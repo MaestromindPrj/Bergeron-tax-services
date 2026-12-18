@@ -10,7 +10,7 @@ export const About: React.FC = () => {
       id="about"
       className="relative py-20 md:py-28 bg-white text-darkSlate overflow-hidden"
     >
-      <div className="max-w-[1200px] mx-auto px-6 relative z-10">
+      <div className="max-w-[1380px] mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 md:mb-16">
           <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold-deep uppercase block mb-3">

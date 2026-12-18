@@ -39,7 +39,7 @@ export default function BlogListingPage() {
       <main className="flex-1">
         {/* Blog Header Banner - Compact, balanced & proportioned */}
         <section className="bg-[#071D49] text-white min-h-[500px] md:min-h-[520px] lg:h-[530px] flex flex-col justify-center pt-28 md:pt-32 pb-10 md:pb-12 mb-10 md:mb-12">
-          <div className="w-full max-w-[1200px] mx-auto px-6">
+          <div className="w-full max-w-[1380px] mx-auto px-6">
             <Link
               href="/#blog"
               className="inline-flex items-center text-xs font-semibold text-gold hover:text-white transition-colors mb-4 group"
@@ -65,7 +65,7 @@ export default function BlogListingPage() {
         </section>
 
         {/* Filters & Search */}
-        <div className="max-w-[1200px] mx-auto px-6 mb-10">
+        <div className="max-w-[1380px] mx-auto px-6 mb-10">
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
             {/* Category Pills */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
@@ -99,7 +99,7 @@ export default function BlogListingPage() {
         </div>
 
         {/* Article Grid */}
-        <div className="max-w-[1200px] mx-auto px-6 pb-20">
+        <div className="max-w-[1380px] mx-auto px-6 pb-20">
           {filteredPosts.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredPosts.map((post, index) => (
@@ -133,7 +133,7 @@ export default function BlogListingPage() {
 
         {/* Bottom CTA Section - Full-width Blue */}
         <section className="w-full bg-[#071D49] text-white py-16 md:py-20">
-          <div className="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-[1380px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-xl">
               <span className="text-xs font-bold tracking-widest text-gold uppercase block mb-2">
                 PERSONALIZED TAX ASSISTANCE

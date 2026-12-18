@@ -47,7 +47,7 @@ const config: Config = {
         sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
       },
       maxWidth: {
-        site: "1200px",
+        site: "1380px",
       },
       boxShadow: {
         card: "0 4px 20px -2px rgba(0, 0, 0, 0.05)",

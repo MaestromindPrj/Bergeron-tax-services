@@ -9,10 +9,10 @@ import { SITE_CONFIG } from "@/lib/config";
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-white text-darkSlate border-t border-slate-200 pt-16 pb-12">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-slate-200">
+      <div className="max-w-[1380px] mx-auto px-6">
+        <div className="flex flex-col md:flex-row md:justify-between gap-12 pb-16 border-b border-slate-200">
           {/* Brand Info */}
-          <div className="md:col-span-5 flex flex-col justify-start">
+          <div className="max-w-sm flex flex-col justify-start">
             <Link href="/#home" className="flex items-center gap-3 mb-5 group">
               <div className="relative w-12 h-12">
                 <Image
@@ -64,77 +64,80 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Explore Links */}
-          <div className="md:col-span-3">
-            <h4 className="text-xs font-bold tracking-widest text-navy uppercase mb-5">
-              EXPLORE
-            </h4>
-            <ul className="space-y-3 text-sm text-secondaryText">
-              <li>
-                <Link href="/#home" className="hover:text-navy transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/#about" className="hover:text-navy transition-colors">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-navy transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/#process" className="hover:text-navy transition-colors">
-                  Our Process
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="hover:text-navy transition-colors">
-                  Blog & Resources
-                </Link>
-              </li>
-              <li>
-                <Link href="/#contact-form" className="hover:text-navy transition-colors">
-                  Schedule Consultation
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {/* Right-Aligned Links: Explore & Tax Services */}
+          <div className="flex flex-col sm:flex-row gap-12 md:gap-20">
+            {/* Explore Links */}
+            <div>
+              <h4 className="text-xs font-bold tracking-widest text-navy uppercase mb-5">
+                EXPLORE
+              </h4>
+              <ul className="space-y-3 text-sm text-secondaryText">
+                <li>
+                  <Link href="/#home" className="hover:text-navy transition-colors">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#about" className="hover:text-navy transition-colors">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#services" className="hover:text-navy transition-colors">
+                    Services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#process" className="hover:text-navy transition-colors">
+                    Our Process
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className="hover:text-navy transition-colors">
+                    Blog & Resources
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#contact-form" className="hover:text-navy transition-colors">
+                    Schedule Consultation
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Tax Services Links */}
-          <div className="md:col-span-4">
-            <h4 className="text-xs font-bold tracking-widest text-navy uppercase mb-5">
-              TAX SERVICES
-            </h4>
-            <ul className="space-y-3 text-sm text-secondaryText">
-              <li>
-                <Link href="/#services" className="hover:text-navy transition-colors">
-                  IRS & State Tax Notices
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-navy transition-colors">
-                  Unfiled Tax Returns
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-navy transition-colors">
-                  Tax Debt Resolution
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-navy transition-colors">
-                  Audit Representation
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-navy transition-colors">
-                  Tax Preparation & Planning
-                </Link>
-              </li>
-            </ul>
+            {/* Tax Services Links */}
+            <div>
+              <h4 className="text-xs font-bold tracking-widest text-navy uppercase mb-5">
+                TAX SERVICES
+              </h4>
+              <ul className="space-y-3 text-sm text-secondaryText">
+                <li>
+                  <Link href="/#services" className="hover:text-navy transition-colors">
+                    IRS & State Tax Notices
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#services" className="hover:text-navy transition-colors">
+                    Unfiled Tax Returns
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#services" className="hover:text-navy transition-colors">
+                    Tax Debt Resolution
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#services" className="hover:text-navy transition-colors">
+                    Audit Representation
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#services" className="hover:text-navy transition-colors">
+                    Tax Preparation & Planning
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 

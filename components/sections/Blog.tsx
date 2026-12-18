@@ -15,7 +15,7 @@ export const Blog: React.FC = () => {
       id="blog"
       className="py-20 md:py-28 bg-white text-darkSlate"
     >
-      <div className="max-w-[1200px] mx-auto px-6">
+      <div className="max-w-[1380px] mx-auto px-6">
         {/* Section Header */}
         <div className="max-w-2xl mb-14 md:mb-16">
           <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold uppercase block mb-3">

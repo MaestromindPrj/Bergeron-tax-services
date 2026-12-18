@@ -10,7 +10,7 @@ export const Services: React.FC = () => {
       id="services"
       className="py-20 md:py-28 bg-[#071D49] text-white"
     >
-      <div className="max-w-[1200px] mx-auto px-6">
+      <div className="max-w-[1380px] mx-auto px-6">
         {/* Header with Title and Right Subtitle */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 md:mb-16">
           <div className="max-w-xl">

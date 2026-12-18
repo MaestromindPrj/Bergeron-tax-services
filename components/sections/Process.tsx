@@ -10,7 +10,7 @@ export const Process: React.FC = () => {
       id="process"
       className="py-20 md:py-28 bg-white text-darkSlate relative overflow-hidden"
     >
-      <div className="max-w-[1200px] mx-auto px-6 relative z-10">
+      <div className="max-w-[1380px] mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="max-w-2xl mb-12 md:mb-14">
           <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold-deep uppercase block mb-3">

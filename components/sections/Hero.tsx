@@ -10,9 +10,9 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative bg-[#071D49] pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden text-white"
+      className="relative min-h-screen flex items-center bg-[#071D49] pt-28 pb-20 md:pt-32 md:pb-24 overflow-hidden text-white"
     >
-      <div className="max-w-[1200px] mx-auto px-6 relative z-10">
+      <div className="w-full max-w-[1380px] mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Column: Copy & Actions */}
           <div className="lg:col-span-7">
@@ -66,7 +66,7 @@ export const Hero: React.FC = () => {
 
           {/* Right Column: Hero Image */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
+            <div className="relative mx-auto max-w-md lg:max-w-[460px] lg:ml-auto">
               {/* Main photo card with clean border and no background shadow */}
               <div className="relative aspect-[4/5] w-full rounded-2xl md:rounded-3xl overflow-hidden border border-white/20 bg-navy-card">
                 <Image

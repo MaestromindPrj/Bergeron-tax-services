@@ -31,51 +31,41 @@ export const Navbar: React.FC = () => {
   const currentActive = isBlogPage ? "blog" : activeSection;
 
   useEffect(() => {
-    // 1. Passive scroll listener for navbar background state
+    const sectionIds = ["home", "about", "services", "process", "blog"];
+
     const handleScroll = () => {
-      const shouldBeScrolled = window.scrollY > 20;
+      const scrollY =
+        window.scrollY ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+      const shouldBeScrolled = scrollY > 20;
       if (shouldBeScrolled !== isScrolledRef.current) {
         isScrolledRef.current = shouldBeScrolled;
         setIsScrolled(shouldBeScrolled);
       }
+
+      if (window.location.pathname === "/") {
+        let currentId = "home";
+
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 180) {
+            currentId = id;
+          }
+        }
+
+        if (currentId !== activeSectionRef.current) {
+          activeSectionRef.current = currentId;
+          setActiveSection(currentId);
+        }
+      }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true, capture: true });
     handleScroll();
 
-    // 2. High-performance IntersectionObserver (eliminates getBoundingClientRect layout thrashing)
-    if (window.location.pathname === "/") {
-      const sectionIds = ["home", "about", "services", "process", "blog"];
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              if (id && id !== activeSectionRef.current) {
-                activeSectionRef.current = id;
-                setActiveSection(id);
-              }
-            }
-          });
-        },
-        {
-          rootMargin: "-20% 0px -60% 0px",
-          threshold: 0,
-        }
-      );
-
-      sectionIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
-      });
-
-      return () => {
-        window.removeEventListener("scroll", handleScroll);
-        observer.disconnect();
-      };
-    }
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll, { capture: true });
   }, []);
 
   // Handle ESC key and body scroll lock when mobile menu is open
@@ -141,7 +131,7 @@ export const Navbar: React.FC = () => {
       <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
         {/* Floating Solid White Navbar Pill - Always stays pill shape */}
         <div
-          className={`pointer-events-auto max-w-[1180px] mx-auto bg-white rounded-full border border-slate-200/90 px-4 sm:px-6 py-2.5 sm:py-3 transition-shadow duration-200 ${
+          className={`pointer-events-auto max-w-[1380px] mx-auto bg-white rounded-full border border-slate-200/90 px-4 sm:px-6 py-2.5 sm:py-3 transition-shadow duration-200 ${
             isScrolled
               ? "shadow-xl shadow-slate-900/15 py-2 sm:py-2.5 border-slate-300"
               : "shadow-lg shadow-black/8"
@@ -238,7 +228,7 @@ export const Navbar: React.FC = () => {
 
         {/* Dedicated Mobile Dropdown Card - 100% square (rounded-2xl) from frame 1, NEVER a circle */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-2 pointer-events-auto max-w-[1180px] mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 sm:p-5 animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="lg:hidden mt-2 pointer-events-auto max-w-[1380px] mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 sm:p-5 animate-in fade-in slide-in-from-top-2 duration-150">
             <div className="flex flex-col space-y-1">
               {navLinks.map((item) => {
                 const isActive = currentActive === item.id;

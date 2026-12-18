@@ -9,7 +9,7 @@ export const AppBanner: React.FC = () => {
       id="mobile-app"
       className="py-16 md:py-20 bg-[#E48900] text-navy overflow-hidden"
     >
-      <div className="max-w-[1200px] mx-auto px-6">
+      <div className="max-w-[1380px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Copy & Store Badges */}
           <div className="lg:col-span-7">
