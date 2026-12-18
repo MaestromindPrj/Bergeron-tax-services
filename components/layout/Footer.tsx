@@ -8,9 +8,9 @@ import { SITE_CONFIG } from "@/lib/config";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-white text-darkSlate border-t border-slate-200 pt-16 pb-12">
+    <footer className="bg-[#071D49] text-white border-t border-white/10 pt-16 pb-12">
       <div className="max-w-[1380px] mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:justify-between gap-12 pb-16 border-b border-slate-200">
+        <div className="flex flex-col md:flex-row md:justify-between gap-12 pb-16 border-b border-white/10">
           {/* Brand Info */}
           <div className="max-w-sm flex flex-col justify-start">
             <Link href="/#home" className="flex items-center gap-3 mb-5 group">
@@ -23,21 +23,21 @@ export const Footer: React.FC = () => {
                   className="object-contain"
                 />
               </div>
-              <span className="text-xl font-bold tracking-tight text-navy group-hover:text-gold transition-colors">
+              <span className="text-xl font-bold tracking-tight text-white group-hover:text-gold transition-colors">
                 Bergeron Tax Services
               </span>
             </Link>
 
-            <p className="text-secondaryText text-sm leading-relaxed max-w-sm mb-6">
+            <p className="text-slate-300 text-sm leading-relaxed max-w-sm mb-6">
               Professional tax preparation, resolution and planning with personalized attention.
             </p>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm text-darkSlate group">
-                <Mail className="w-4 h-4 text-navy group-hover:text-gold transition-colors flex-shrink-0" />
+              <div className="flex items-center gap-2 text-sm text-slate-200 group">
+                <Mail className="w-4 h-4 text-gold group-hover:text-white transition-colors flex-shrink-0" />
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="group-hover:text-gold transition-colors font-medium underline underline-offset-4 decoration-slate-300 group-hover:decoration-gold"
+                  className="group-hover:text-gold transition-colors font-medium underline underline-offset-4 decoration-white/30 group-hover:decoration-gold"
                 >
                   {SITE_CONFIG.email}
                 </a>
@@ -49,7 +49,7 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Bruce Bergeron on LinkedIn"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-navy border-2 border-navy hover:bg-transparent text-gold hover:text-navy transition-all"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/10 border-2 border-white/20 hover:bg-gold hover:border-gold text-white hover:text-navy transition-all"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -68,37 +68,37 @@ export const Footer: React.FC = () => {
           <div className="flex flex-col sm:flex-row gap-12 md:gap-20">
             {/* Explore Links */}
             <div>
-              <h4 className="text-xs font-bold tracking-widest text-navy uppercase mb-5">
+              <h4 className="text-xs font-bold tracking-widest text-gold uppercase mb-5">
                 EXPLORE
               </h4>
-              <ul className="space-y-3 text-sm text-secondaryText">
+              <ul className="space-y-3 text-sm text-slate-300">
                 <li>
-                  <Link href="/#home" className="hover:text-navy transition-colors">
+                  <Link href="/#home" className="hover:text-white transition-colors">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#about" className="hover:text-navy transition-colors">
+                  <Link href="/#about" className="hover:text-white transition-colors">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#services" className="hover:text-navy transition-colors">
+                  <Link href="/#services" className="hover:text-white transition-colors">
                     Services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#process" className="hover:text-navy transition-colors">
+                  <Link href="/#process" className="hover:text-white transition-colors">
                     Our Process
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blog" className="hover:text-navy transition-colors">
+                  <Link href="/blog" className="hover:text-white transition-colors">
                     Blog & Resources
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#contact-form" className="hover:text-navy transition-colors">
+                  <Link href="/#contact-form" className="hover:text-white transition-colors">
                     Schedule Consultation
                   </Link>
                 </li>
@@ -107,32 +107,32 @@ export const Footer: React.FC = () => {
 
             {/* Tax Services Links */}
             <div>
-              <h4 className="text-xs font-bold tracking-widest text-navy uppercase mb-5">
+              <h4 className="text-xs font-bold tracking-widest text-gold uppercase mb-5">
                 TAX SERVICES
               </h4>
-              <ul className="space-y-3 text-sm text-secondaryText">
+              <ul className="space-y-3 text-sm text-slate-300">
                 <li>
-                  <Link href="/#services" className="hover:text-navy transition-colors">
+                  <Link href="/#services" className="hover:text-white transition-colors">
                     IRS & State Tax Notices
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#services" className="hover:text-navy transition-colors">
+                  <Link href="/#services" className="hover:text-white transition-colors">
                     Unfiled Tax Returns
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#services" className="hover:text-navy transition-colors">
+                  <Link href="/#services" className="hover:text-white transition-colors">
                     Tax Debt Resolution
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#services" className="hover:text-navy transition-colors">
+                  <Link href="/#services" className="hover:text-white transition-colors">
                     Audit Representation
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#services" className="hover:text-navy transition-colors">
+                  <Link href="/#services" className="hover:text-white transition-colors">
                     Tax Preparation & Planning
                   </Link>
                 </li>
@@ -142,19 +142,19 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondaryText">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
           <p>
             &copy; {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/privacy-policy" className="hover:text-navy underline underline-offset-4 transition-colors">
+            <Link href="/privacy-policy" className="hover:text-white underline underline-offset-4 transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms-of-service" className="hover:text-navy underline underline-offset-4 transition-colors">
+            <Link href="/terms-of-service" className="hover:text-white underline underline-offset-4 transition-colors">
               Terms of Service
             </Link>
           </div>
-          <p className="text-navy font-semibold tracking-wide">
+          <p className="text-white font-semibold tracking-wide">
             Knowledge. Integrity. Personal attention.
           </p>
         </div>

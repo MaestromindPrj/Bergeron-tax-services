@@ -7,13 +7,13 @@ export const AppBanner: React.FC = () => {
   return (
     <section
       id="mobile-app"
-      className="py-16 md:py-20 bg-[#E48900] text-navy overflow-hidden"
+      className="py-16 md:py-20 bg-white text-darkSlate overflow-hidden border-t border-slate-100"
     >
       <div className="max-w-[1380px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Copy & Store Badges */}
           <div className="lg:col-span-7">
-            <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-navy uppercase block mb-3">
+            <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold-deep uppercase block mb-3">
               MOBILE APP • COMING SOON
             </span>
 
@@ -23,7 +23,7 @@ export const AppBanner: React.FC = () => {
               Right in Your Pocket.
             </h2>
 
-            <p className="text-navy/85 text-base md:text-lg leading-relaxed max-w-xl mb-8 font-medium">
+            <p className="text-secondaryText text-base md:text-lg leading-relaxed max-w-xl mb-8">
               Soon you&apos;ll be able to track your tax resolution progress, upload documents securely, and stay connected with Bruce directly from your smartphone.
             </p>
 
@@ -90,7 +90,7 @@ export const AppBanner: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-xs text-navy/80 font-semibold mt-4">
+            <p className="text-xs text-slate-500 font-semibold mt-4">
               Launching soon for Android and iOS devices.
             </p>
           </div>
