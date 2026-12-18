@@ -7,12 +7,18 @@ export const AppBanner: React.FC = () => {
   return (
     <section
       id="mobile-app"
-      className="py-16 md:py-20 bg-white text-darkSlate overflow-hidden border-t border-slate-100"
+      className="relative py-16 md:py-20 bg-white text-darkSlate overflow-hidden border-t border-slate-100"
     >
-      <div className="max-w-[1380px] mx-auto px-6">
+      {/* Curved Orange Accent Backdrop anchored flush to bottom-right */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute bottom-0 right-0 w-[340px] h-[300px] sm:w-[460px] sm:h-[400px] lg:w-[46%] lg:h-[85%] rounded-tl-[100%] bg-[#F09300] z-0"
+      />
+
+      <div className="max-w-[1380px] mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Copy & Store Badges */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 relative z-10">
             <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold-deep uppercase block mb-3">
               MOBILE APP • COMING SOON
             </span>
@@ -96,10 +102,10 @@ export const AppBanner: React.FC = () => {
           </div>
 
           {/* Right Column: iPhone Frame Mockup */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-[250px] sm:w-[270px]">
+          <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
+            <div className="relative z-10 w-[250px] sm:w-[270px]">
               {/* Outer iPhone Chassis */}
-              <div className="relative bg-[#0f172a] rounded-[42px] p-[9px] shadow-[0_24px_50px_-12px_rgba(7,29,73,0.45)] ring-1 ring-white/20">
+              <div className="relative bg-[#0f172a] rounded-[42px] p-[9px] shadow-[0_24px_50px_-12px_rgba(7,29,73,0.38)] ring-1 ring-white/20">
                 {/* Screen Container */}
                 <div className="relative bg-white rounded-[34px] overflow-hidden">
                   {/* Dynamic Island Pill */}
