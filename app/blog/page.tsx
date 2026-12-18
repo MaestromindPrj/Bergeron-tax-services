@@ -131,25 +131,25 @@ export default function BlogListingPage() {
           )}
         </div>
 
-        {/* Bottom CTA Section - Full-width Blue */}
-        <section className="w-full bg-[#071D49] text-white py-16 md:py-20">
+        {/* Bottom CTA Section - Full-width Orange */}
+        <section className="w-full bg-[#E48900] text-navy py-16 md:py-20">
           <div className="max-w-[1380px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-xl">
-              <span className="text-xs font-bold tracking-widest text-gold uppercase block mb-2">
+              <span className="text-xs font-bold tracking-widest text-navy uppercase block mb-2">
                 PERSONALIZED TAX ASSISTANCE
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-navy mb-2">
                 Have specific tax questions regarding your situation?
               </h2>
-              <p className="text-slate-300 text-sm leading-relaxed">
+              <p className="text-navy/85 text-sm leading-relaxed font-medium">
                 Schedule a confidential consultation to review your notices, back-taxes, or return preparation options.
               </p>
             </div>
             <Button
               href="/#contact-form"
-              variant="gold"
+              variant="navy"
               size="lg"
-              className="text-navy hover:!text-gold font-bold flex-shrink-0"
+              className="!bg-[#071D49] !border-2 !border-[#071D49] hover:!bg-transparent hover:!border-[#071D49] !text-white hover:!text-[#071D49] font-bold flex-shrink-0 hover:shadow-none transition-all"
             >
               Schedule Consultation
             </Button>
