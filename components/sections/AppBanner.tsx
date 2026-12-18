@@ -1,0 +1,126 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+
+export const AppBanner: React.FC = () => {
+  return (
+    <section
+      id="mobile-app"
+      className="py-16 md:py-20 bg-[#E48900] text-navy overflow-hidden"
+    >
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Copy & Store Badges */}
+          <div className="lg:col-span-7">
+            <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-navy uppercase block mb-3">
+              MOBILE APP • COMING SOON
+            </span>
+
+            <h2 className="text-4xl sm:text-5xl lg:text-[48px] font-bold tracking-tight text-navy leading-[1.12] mb-5">
+              Bergeron Tax Services,
+              <br />
+              Right in Your Pocket.
+            </h2>
+
+            <p className="text-navy/85 text-base md:text-lg leading-relaxed max-w-xl mb-8 font-medium">
+              Soon you&apos;ll be able to track your tax resolution progress, upload documents securely, and stay connected with Bruce directly from your smartphone.
+            </p>
+
+            {/* Store Badges */}
+            <div className="flex flex-wrap items-center gap-4">
+              {/* Google Play Badge */}
+              <div
+                aria-label="Coming soon on Google Play"
+                className="inline-flex items-center gap-3.5 bg-[#071D49] text-white rounded-2xl px-5 py-3 border border-white/10 shadow-md select-none"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-7 h-7 flex-shrink-0"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="#34A853"
+                    d="M13.85 11.45L4.45 2.05C4.12 1.72 3.63 1.66 3.24 1.88L16.75 9.65L13.85 11.45Z"
+                  />
+                  <path
+                    fill="#4285F4"
+                    d="M3.24 1.88C2.94 2.05 2.75 2.38 2.75 2.77V21.23C2.75 21.62 2.94 21.95 3.24 22.12L13.85 12L3.24 1.88Z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M13.85 12L3.24 22.12C3.63 22.34 4.12 22.28 4.45 21.95L16.75 14.35L13.85 12Z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M20.57 10.92L16.75 9.65L13.85 12L16.75 14.35L20.57 13.08C21.38 12.62 21.38 11.38 20.57 10.92Z"
+                  />
+                </svg>
+                <div>
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-gold leading-none mb-1">
+                    Coming Soon On
+                  </span>
+                  <span className="block text-base font-bold text-white leading-tight">
+                    Google Play
+                  </span>
+                </div>
+              </div>
+
+              {/* Apple App Store Badge */}
+              <div
+                aria-label="Coming soon on the App Store"
+                className="inline-flex items-center gap-3.5 bg-[#071D49] text-white rounded-2xl px-5 py-3 border border-white/10 shadow-md select-none"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-7 h-7 text-white flex-shrink-0"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z" />
+                </svg>
+                <div>
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-gold leading-none mb-1">
+                    Coming Soon On
+                  </span>
+                  <span className="block text-base font-bold text-white leading-tight">
+                    App Store
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs text-navy/80 font-semibold mt-4">
+              Launching soon for Android and iOS devices.
+            </p>
+          </div>
+
+          {/* Right Column: iPhone Frame Mockup */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative w-[250px] sm:w-[270px]">
+              {/* Outer iPhone Chassis */}
+              <div className="relative bg-[#0f172a] rounded-[42px] p-[9px] shadow-[0_24px_50px_-12px_rgba(7,29,73,0.45)] ring-1 ring-white/20">
+                {/* Screen Container */}
+                <div className="relative bg-white rounded-[34px] overflow-hidden">
+                  {/* Dynamic Island Pill */}
+                  <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-[72px] h-[18px] bg-[#0f172a] rounded-full z-10 pointer-events-none flex items-center justify-end pr-2">
+                    <span className="w-2 h-2 rounded-full bg-[#1e293b] ring-1 ring-slate-700" />
+                  </div>
+
+                  {/* App Screen Image */}
+                  <Image
+                    src="/images/app-mockup.png"
+                    alt="Bergeron Tax Services Mobile App Preview"
+                    width={390}
+                    height={844}
+                    className="w-full h-auto block select-none"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

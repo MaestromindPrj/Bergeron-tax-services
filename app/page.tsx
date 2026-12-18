@@ -8,6 +8,7 @@ import { Process } from "@/components/sections/Process";
 import { Approach } from "@/components/sections/Approach";
 import { Blog } from "@/components/sections/Blog";
 import { Contact } from "@/components/sections/Contact";
+import { AppBanner } from "@/components/sections/AppBanner";
 
 export default function HomePage() {
   return (
@@ -36,6 +37,9 @@ export default function HomePage() {
 
         {/* 08. Contact Section */}
         <Contact />
+
+        {/* 09. Mobile App Coming Soon Banner */}
+        <AppBanner />
       </main>
 
       {/* Footer */}
