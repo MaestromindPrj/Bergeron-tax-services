@@ -20,7 +20,7 @@ export const AppBanner: React.FC = () => {
           {/* Left Column: Copy & Store Badges */}
           <div className="lg:col-span-7 relative z-10">
             <span className="text-xs md:text-sm font-bold tracking-[0.2em] text-gold-deep uppercase block mb-3">
-              MOBILE APP • COMING SOON
+              DOWNLOAD OUR MOBILE APP
             </span>
 
             <h2 className="text-4xl sm:text-5xl lg:text-[48px] font-bold tracking-tight text-navy leading-[1.12] mb-5">
@@ -30,15 +30,18 @@ export const AppBanner: React.FC = () => {
             </h2>
 
             <p className="text-secondaryText text-base md:text-lg leading-relaxed max-w-xl mb-8">
-              Soon you&apos;ll be able to track your tax resolution progress, upload documents securely, and stay connected with Bruce directly from your smartphone.
+              Track your tax resolution progress, upload documents securely, and stay connected with Bruce directly from your smartphone.
             </p>
 
             {/* Store Badges */}
             <div className="flex flex-wrap items-center gap-4">
-              {/* Google Play Badge */}
-              <div
-                aria-label="Coming soon on Google Play"
-                className="inline-flex items-center gap-3.5 bg-[#071D49] text-white rounded-2xl px-5 py-3 border border-white/10 shadow-md select-none"
+              {/* Google Play Badge (Live) */}
+              <a
+                href="https://play.google.com/store/apps/details?id=com.bergerontaxservices.app&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get it on Google Play"
+                className="inline-flex items-center gap-3.5 bg-[#071D49] hover:bg-[#0D2B66] text-white rounded-2xl px-5 py-3 border border-white/10 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -64,13 +67,13 @@ export const AppBanner: React.FC = () => {
                 </svg>
                 <div>
                   <span className="block text-[10px] font-bold uppercase tracking-wider text-gold leading-none mb-1">
-                    Coming Soon On
+                    Get It On
                   </span>
                   <span className="block text-base font-bold text-white leading-tight">
                     Google Play
                   </span>
                 </div>
-              </div>
+              </a>
 
               {/* Apple App Store Badge */}
               <div
@@ -97,7 +100,7 @@ export const AppBanner: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-500 font-semibold mt-4">
-              Launching soon for Android and iOS devices.
+              Available now on Google Play for Android. Apple App Store coming soon.
             </p>
           </div>
 
