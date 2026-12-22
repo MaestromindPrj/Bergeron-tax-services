@@ -93,7 +93,7 @@ export const AppBanner: React.FC = () => {
                 </svg>
                 <div>
                   <span className="block text-[10px] font-bold uppercase tracking-wider text-gold leading-none mb-1">
-                    Download On The
+                    Get It On
                   </span>
                   <span className="block text-base font-bold text-white leading-tight">
                     App Store
