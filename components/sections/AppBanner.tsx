@@ -75,10 +75,13 @@ export const AppBanner: React.FC = () => {
                 </div>
               </a>
 
-              {/* Apple App Store Badge */}
-              <div
-                aria-label="Coming soon on the App Store"
-                className="inline-flex items-center gap-3.5 bg-[#071D49] text-white rounded-2xl px-5 py-3 border border-white/10 shadow-md select-none"
+              {/* Apple App Store Badge (Live) */}
+              <a
+                href="https://apps.apple.com/in/app/bergeron-tax-services/id6842262746"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download on the App Store"
+                className="inline-flex items-center gap-3.5 bg-[#071D49] hover:bg-[#0D2B66] text-white rounded-2xl px-5 py-3 border border-white/10 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -90,17 +93,17 @@ export const AppBanner: React.FC = () => {
                 </svg>
                 <div>
                   <span className="block text-[10px] font-bold uppercase tracking-wider text-gold leading-none mb-1">
-                    Coming Soon On
+                    Download On The
                   </span>
                   <span className="block text-base font-bold text-white leading-tight">
                     App Store
                   </span>
                 </div>
-              </div>
+              </a>
             </div>
 
             <p className="text-xs text-slate-500 font-semibold mt-4">
-              Available now on Google Play for Android. Apple App Store coming soon.
+              Available now for Android and iOS devices.
             </p>
           </div>
 
